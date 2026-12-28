@@ -1,0 +1,10 @@
+# Local development profile against local PostgreSQL + Kafka (with simulated external bounded-context stubs)
+management:
+  endpoint:
+    health:
+      show-details: always
+
+achat:
+  security:
+    dev-token-endpoint:
+      enabled: true

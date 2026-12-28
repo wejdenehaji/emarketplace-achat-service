@@ -1,0 +1,23 @@
+# Zero-dependency local demo profile (H2 PostgreSQL-compatibility mode + simulated stubs; Kafka consumer disabled)
+# Use ONLY for quick local Swagger/REST exploration when Docker/PostgreSQL/Kafka are not started.
+spring:
+  datasource:
+    url: jdbc:h2:mem:achat_local_demo;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+achat:
+  security:
+    dev-token-endpoint:
+      enabled: true
+  kafka:
+    consumer:
+      auto-startup: false
+  outbox:
+    enabled: false
